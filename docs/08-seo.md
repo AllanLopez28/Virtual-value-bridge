@@ -27,3 +27,7 @@ Submit the sitemap in Google Search Console and inspect representative service U
 The published HTML still had noindex on estimating-support, the abbreviated VVBridge brand on the Virtual Assistant title, and missing canonicals and Open Graph. Those differ from the current local changes, which need publication before they can appear online. The published calculator title was already Savings Calculator | Virtual Value Bridge, rather than the generic title quoted in the review. The local title is now Outsourcing Savings Calculator | Virtual Value Bridge. Published pages already had lang=en and JSON-LD blocks; presence alone does not validate the contents of schema.
 
 The current local descriptions range from 137 to 151 characters, including 145 for the homepage and 140 for estimating-support. The 160-character target is an editorial preference, not a Google requirement: Google can truncate or rewrite snippets based on the query and device width.
+
+## Legacy URLs reported by Search Console — November 30, 2026
+
+Permanent server redirects (HTTP 308) in next.config.ts send /contacto-3 to /#contact and /about to /#about. Both target sections exist on the homepage. These legacy URLs stay out of the sitemap. Publish the configuration before validating the Not found (404) correction in Search Console; the old URLs may later appear as Page with redirect, which is expected.
