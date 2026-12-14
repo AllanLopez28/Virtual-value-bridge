@@ -3716,6 +3716,7 @@ export function PropertyManagementDesign() {
 <p className="c-lede">{copy[3]}</p>
 </div>
 <div className="pm-hero-stage">
+<div className="pm-hero-portrait" aria-hidden="true"><Image src="/redesign/property.png" alt="" width={1199} height={1312} sizes="(max-width: 480px) 100px, (max-width: 1000px) 120px, 190px" preload /></div>
 <SpecialistFinder inline preset={{ need: "Property management", industry: "Property management" }} />
 </div>
 <div className="pm-hero-details">
