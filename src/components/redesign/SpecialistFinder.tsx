@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Building2, CalendarDays, ChartNoAxesCombined, Check, CircleHelp, Clock, House, Megaphone, MessageSquare, Ruler, Search, ShoppingBag, UserRound, Users, X, Zap, BriefcaseBusiness, ReceiptText, type LucideIcon } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, ChartNoAxesCombined, Check, CircleHelp, Clock, House, Megaphone, MessageSquare, Ruler, Search, ShoppingBag, UserRound, Users, X, Zap, BriefcaseBusiness, ReceiptText, type LucideIcon } from "lucide-react";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { useCalendly } from "@/context/CalendlyContext";
 
@@ -21,19 +21,19 @@ const questions: { title: string; help: string; options: { label: string; icon: 
     { label: "As soon as possible", icon: Zap }, { label: "Within 30 days", icon: Clock }, { label: "In 1 to 3 months", icon: CalendarDays }, { label: "Just exploring", icon: Search },
   ] },
 ];
-const lastStep = ["Where should we send your matches?", "Just your email. We’ll reply with specialist profiles that fit what you need.", "No spam. Your information is secure and will not be shared."];
+const lastStep = ["Where should we send your matches?", "We’ll email profiles that match your needs.", "No spam. Your information is secure and will not be shared."];
+
+const fieldLabels = ["Support needed", "Industry", "Team size", "When to start"];
+const compactCopy = ["Get matching specialist profiles", "Work email", "Choose an option", "Find my specialist", "Sending…"];
 
 export default function SpecialistFinder({ preset, onClose }: { preset: FinderPreset; onClose: () => void }) {
   const { openCalendly } = useCalendly();
   const [answers, setAnswers] = useState<(string | undefined)[]>([preset.need, preset.industry]);
-  const [step, setStep] = useState(preset.need ? (preset.industry ? 2 : 1) : 0);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "success">("idle");
   const modal = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLElement>(null);
-  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [backwards, setBackwards] = useState(false);
-  useEffect(() => () => { if (advanceTimer.current !== null) clearTimeout(advanceTimer.current); }, []);
+  const submitting = useRef(false);
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -41,7 +41,7 @@ export default function SpecialistFinder({ preset, onClose }: { preset: FinderPr
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
       if (event.key !== "Tab") return;
-      const focusable = [...(modal.current?.querySelectorAll<HTMLElement>("button, input, a[href]") || [])].filter(el => !el.hasAttribute("disabled") && el.offsetParent !== null);
+      const focusable = [...(modal.current?.querySelectorAll<HTMLElement>("button, input, select, textarea, a[href]") || [])].filter(el => !el.hasAttribute("disabled") && el.offsetParent !== null);
       const first = focusable[0], last = focusable.at(-1);
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -49,18 +49,15 @@ export default function SpecialistFinder({ preset, onClose }: { preset: FinderPr
     document.addEventListener("keydown", handleKey);
     return () => { document.body.style.overflow = previous; document.body.classList.remove("fs-open"); document.removeEventListener("keydown", handleKey); };
   }, [onClose]);
-  useEffect(() => { content.current?.focus(); }, [step, status]);
-  function choose(label: string) {
-    if (advanceTimer.current !== null) return;
-    const next = [...answers]; next[step] = label; setAnswers(next);
-    let index = step + 1;
-    while (index < 4 && next[index]) index++;
-    setBackwards(false);
-    advanceTimer.current = setTimeout(() => { setStep(index); advanceTimer.current = null; }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
+  useEffect(() => { content.current?.focus(); }, [status]);
+  function choose(index: number, label: string) {
+    setAnswers(previous => { const next = [...previous]; next[index] = label; return next; });
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    if (submitting.current || status === "success" || !event.currentTarget.reportValidity()) return;
+    if (questions.some((question, i) => !question.options.some(option => option.label === answers[i]))) return;
+    submitting.current = true;
     setStatus("sending");
     const payload = new FormData();
     payload.set("email", email);
@@ -72,26 +69,28 @@ export default function SpecialistFinder({ preset, onClose }: { preset: FinderPr
       if (!response.ok) throw new Error("Submission failed");
       sendGTMEvent({ event: "generate_lead", lead_type: "general_contact" });
       setStatus("success");
-    } catch { setStatus("error"); }
+    } catch { setStatus("error"); } finally { submitting.current = false; }
   }
   const filter = questions[0].options.find(option => option.label === answers[0])?.filter || "all";
-  return <div className="fs" id="fs">
+  return <div className="fs fs-compact" id="fs">
     <div className="fs-backdrop" onClick={onClose} />
     <div className="fs-box" ref={modal} role="dialog" aria-modal="true" aria-labelledby="fs-title">
-      <div className="fs-top"><button className="fs-back" type="button" aria-label="Previous question" hidden={step === 0 || status === "success"} onClick={() => { if (advanceTimer.current !== null) { clearTimeout(advanceTimer.current); advanceTimer.current = null; } setBackwards(true); setStep(Math.max(0, step - 1)); }}><ArrowLeft /></button><p className="fs-title" id="fs-title">Find your specialist</p><button className="fs-x" type="button" aria-label="Close" onClick={onClose}><X size={20} /></button></div>
-      <div className="fs-bar" aria-hidden="true"><i style={{ width: `${status === "success" ? 100 : (step + 1) * 20}%` }} /></div>
-      <div className="fs-body"><section className={`fs-step ${backwards ? "back" : ""} ${status === "success" ? "fs-done" : ""}`} key={`${step}-${status === "success"}`} tabIndex={-1} ref={content}>
+      <div className="fs-top"><p className="fs-title" id="fs-title">Find your specialist</p><button className="fs-x" type="button" aria-label="Close" onClick={onClose}><X size={20} /></button></div>
+      <div className="fs-body"><section className={status === "success" ? "fs-step fs-done" : "fs-step"} tabIndex={-1} ref={content}>
         {status === "success" ? <>
           <span className="fs-done-ic"><Check /></span><h3>You’re all set.</h3><p className="fs-help">We’ve received your answers. Our team will reply with matching profiles.</p>
           <div className="fs-done-cta"><Link className="fs-browse" href={`/our-agents?specialty=${filter}#directory`} onClick={onClose}>Browse similar agents</Link><button className="fs-cal" onClick={() => { onClose(); openCalendly(); }}>Book a call</button><button className="fs-close-btn" onClick={onClose}>Close</button></div>
-        </> : step < 4 ? <>
-          <p className="fs-count">Question {step + 1} of 4</p><h3 id="fs-question">{questions[step].title}</h3><p className="fs-help">{questions[step].help}</p>
-          <div className={`fs-opts ${step > 1 ? "two" : ""}`} role="group" aria-labelledby="fs-question">{questions[step].options.map(({ label, icon: Icon }) => <button key={label} className={`fs-opt ${answers[step] === label ? "sel" : ""}`} type="button" aria-pressed={answers[step] === label} onClick={() => choose(label)}><span className="fs-oic"><Icon /></span><span>{label}</span><i className="fs-tick" aria-hidden="true" /></button>)}</div>
         </> : <>
-          <p className="fs-count">Last step</p><h3>{lastStep[0]}</h3><p className="fs-help">{lastStep[1]}</p>
-          <div className="fs-summary" aria-label="Your answers">{answers.map((answer, i) => <button type="button" key={i} aria-label={`Change: ${answer}`} onClick={() => { setBackwards(true); setStep(i); }}>{answer} ✎</button>)}</div>
-          <form className="fs-email" onSubmit={submit}><label className="fs-sr" htmlFor="fs-email-in">Work email</label><input id="fs-email-in" type="email" autoComplete="email" placeholder="you@company.com" required value={email} onChange={event => setEmail(event.target.value)} disabled={status === "sending"} /><button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Find my specialist"}<ArrowRight /></button></form>
-          {status === "error" && <p className="fs-err" role="alert">Couldn’t send your request. Please try again or email info@vvbridge.net.</p>}<p className="fs-note">{lastStep[2]} <Link href="/privacy" onClick={onClose}>Privacy policy</Link></p>
+          <h3>{compactCopy[0]}</h3><p className="fs-help">{lastStep[1]}</p>
+          <form className="fs-compact-form" onSubmit={submit} aria-busy={status === "sending"}>
+            <fieldset className="fs-fields" disabled={status === "sending"} aria-label="Your support needs">
+              {questions.map((question, index) => <label key={question.title}><span id={`fs-label-${index}`}>{fieldLabels[index]}</span><select aria-labelledby={`fs-label-${index}`} name={["need", "industry", "teamSize", "timing"][index]} required value={answers[index] || ""} onChange={event => choose(index, event.target.value)}><option value="" disabled>{compactCopy[2]}</option>{question.options.map(option => <option key={option.label}>{option.label}</option>)}</select></label>)}
+              <label className="fs-full"><span>{compactCopy[1]}</span><input id="fs-email-in" name="email" type="email" autoComplete="email" placeholder="you@company.com" required value={email} onChange={event => setEmail(event.target.value)} /></label>
+            </fieldset>
+            {status === "error" && <p className="fs-err" role="alert">Couldn’t send your request. Please try again or email info@vvbridge.net.</p>}
+            <button className="fs-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? compactCopy[4] : compactCopy[3]}<ArrowRight /></button>
+          </form>
+          <p className="fs-note">{lastStep[2]} <Link href="/privacy" onClick={onClose}>Privacy policy</Link></p>
         </>}
       </section></div>
     </div>

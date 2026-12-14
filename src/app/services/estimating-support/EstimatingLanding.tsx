@@ -139,7 +139,7 @@ const baseCopy = [
   "What happens after I submit the form?",
   "For a dedicated estimator, we reply with profiles that match your trade. For project-based takeoffs, we review your scope and timing, then contact you to confirm the plans, deliverables and quote.",
   "Ready to bid on more jobs?",
-  "Answer 3 quick questions and get estimator profiles that fit your trade.",
+  "Tell us your trade and support needs to get matching estimator profiles.",
   "Get my estimator profiles ",
   "Call +1 (718) 650-6786",
   "© 2026 Virtual Value Bridge",

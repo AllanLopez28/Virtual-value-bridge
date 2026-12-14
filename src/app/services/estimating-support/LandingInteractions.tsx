@@ -28,7 +28,7 @@ export default function LandingInteractions({ children, className, personalizeKe
     if (link.dataset.pick) window.dispatchEvent(new CustomEvent("estimator-model-pick", { detail: link.dataset.pick }));
     const form = page.current?.querySelector<HTMLElement>(".hero-form");
     if (!form) return;
-    form.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
+    form.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
     form.classList.remove("flash");
     void form.offsetWidth;
     form.classList.add("flash");

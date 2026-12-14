@@ -1096,7 +1096,20 @@ details[open] .faq-ic::after{transform:translate(-50%,-50%) rotate(0)}
 .cl-node small{max-width:180px}
 .cl-line{display:none}
 .nav-dd-btn.current{color:var(--blue)}
-/* ===== Find your specialist: step form ===== */
+/* ===== Find your specialist ===== */
+.fs-compact .fs-top{padding-top:12px}
+.fs-compact .fs-body{padding-top:4px}
+.fs-compact .fs-help{margin:8px 0 14px}
+.fs-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0;padding:0;margin:0;min-width:0}
+.fs-fields label{min-width:0}
+.fs-fields label>span{display:block;margin-bottom:4px;font-size:12px;line-height:1.25;font-weight:700;color:var(--navy)}
+.fs-fields input,.fs-fields select{width:100%;min-width:0;min-height:44px;padding:9px 12px;border:2px solid var(--ref-color-78);border-radius:12px;background:var(--white);font:500 16px var(--font-dm-sans),sans-serif;color:var(--navy)}
+.fs-fields input:focus,.fs-fields select:focus{outline:0;border-color:var(--blue)}
+.fs-full{grid-column:1/-1}
+.fs-submit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:16px;border:0;border-radius:40px;background:var(--blue);color:var(--white);font:800 14px var(--font-dm-sans),sans-serif;cursor:pointer}
+.fs-submit:hover{background:var(--navy)}
+.fs-submit svg{width:17px;height:17px}
+@media(max-width:480px){.fs-fields{grid-template-columns:minmax(0,1fr);gap:8px}}
 .fs[hidden]{display:none}
 .fs{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
 .fs-backdrop{position:absolute;inset:0;background:var(--ref-color-137);backdrop-filter:blur(4px);animation:fsFade .25s both}
