@@ -143,8 +143,10 @@
 .page :global(.fields){display:grid;gap:12px}
 .page :global(.fields label span){display:block;font-size:13px;font-weight:700;margin-bottom:5px}
 .page :global(.fields em){font-style:normal;color:var(--muted);font-weight:500}
-.page :global(.fields input){width:100%;min-height:50px;padding:12px 15px;border:2px solid var(--line);border-radius:12px;font:500 16px var(--font-dm-sans),sans-serif;color:var(--navy);outline:0}
-.page :global(.fields input:focus){border-color:var(--blue)}
+.page :global(.fields input),.page :global(.fields textarea){width:100%;min-height:50px;padding:12px 15px;border:2px solid var(--line);border-radius:12px;font:500 16px var(--font-dm-sans),sans-serif;color:var(--navy);background:var(--lp-color-6);outline:0}
+.page :global(.fields input:focus),.page :global(.fields textarea:focus){border-color:var(--blue)}
+.page :global(.fields textarea){resize:vertical}
+.page :global(.project-fields){margin-top:16px}
 .page :global(.err){margin:10px 0 0;font-size:13px;font-weight:700;color:var(--lp-color-17)}
 .page :global(.err[hidden]){display:none}
 .page :global(.submit){width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;border:0;border-radius:40px;background:var(--blue);color:var(--lp-color-6);font:800 16px var(--font-dm-sans),sans-serif;cursor:pointer;transition:background .2s}

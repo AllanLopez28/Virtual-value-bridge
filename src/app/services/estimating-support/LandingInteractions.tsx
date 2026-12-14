@@ -4,7 +4,7 @@ import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 
 const keywords: Record<string, string> = { roofing: "roofing", construction: "construction", electrical: "electrical", plumbing: "plumbing", hvac: "HVAC", remodeling: "remodeling", tile: "tile", flooring: "flooring", commercial: "commercial", residential: "residential" };
 
-export default function LandingInteractions({ children, className }: { children: ReactNode; className: string }) {
+export default function LandingInteractions({ children, className, personalizeKeyword = true }: { children: ReactNode; className: string; personalizeKeyword?: boolean }) {
   const page = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = page.current;
@@ -13,13 +13,13 @@ export default function LandingInteractions({ children, className }: { children:
     const terms = (query.get("kw") || query.get("utm_term") || "").toLowerCase().trim().split(/[\s+_-]+/);
     const keyword = Object.keys(keywords).find(key => terms.includes(key));
     const label = root.querySelector("#kw");
-    if (keyword && label) label.textContent = keywords[keyword];
+    if (personalizeKeyword && keyword && label) label.textContent = keywords[keyword];
     const form = root.querySelector(".hero-form"), sticky = root.querySelector(".sticky");
     if (!form || !sticky || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => sticky.classList.toggle("off", entry.isIntersecting), { threshold: .2 });
     observer.observe(form);
     return () => observer.disconnect();
-  }, []);
+  }, [personalizeKeyword]);
   function handleClick(event: MouseEvent<HTMLDivElement>) {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest<HTMLAnchorElement>('a[href="#top"]');

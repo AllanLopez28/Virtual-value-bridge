@@ -5,7 +5,7 @@ import EstimatorForm from '@/app/services/estimating-support/EstimatorForm';
 import LandingInteractions from '@/app/services/estimating-support/LandingInteractions';
 import styles from '@/app/services/estimating-support/estimating.module.css';
 
-const copy = [
+const baseCopy = [
   "Talk to our team",
   "+1 (718) 650-6786",
   "Bid more jobs with a remote ",
@@ -86,7 +86,7 @@ const copy = [
   "Takeoff help when bids pile up, without adding a full-time role.",
   "48–72 hr turnaround on takeoffs",
   "Same quality, in your software",
-  "Get takeoff support options ",
+  "Request a takeoff quote ",
   "CLIENT RESULT",
   "“It allows our team to stay focused on active projects, while estimates are completed faster and details stay organized.”",
   "Moses G.",
@@ -137,7 +137,7 @@ const copy = [
   "How much does it cost?",
   "It depends on the model and hours you need. Most contractors save up to 50–60% compared with hiring an in-house U.S. estimator. Leave your details and we’ll send options that fit your volume.",
   "What happens after I submit the form?",
-  "Our team reviews your answers and reaches out with estimator profiles that match your trade and software.",
+  "For a dedicated estimator, we reply with profiles that match your trade. For project-based takeoffs, we review your scope and timing, then contact you to confirm the plans, deliverables and quote.",
   "Ready to bid on more jobs?",
   "Answer 3 quick questions and get estimator profiles that fit your trade.",
   "Get my estimator profiles ",
@@ -148,7 +148,36 @@ const copy = [
   "Get estimator profiles "
 ];
 
-export default function EstimatingLanding(){return <LandingInteractions className={styles.page}><header className="top">
+export default function EstimatingLanding({ entry = "remote" }: { entry?: "remote" | "roofing" | "takeoff" }) {
+const copy = [...baseCopy];
+if (entry === "roofing") {
+  copy[2] = "Roofing estimating support ";
+  copy[3] = "for contractors";
+  copy[4] = ".";
+  copy[5] = "Add a dedicated roofing estimator or get project-based roof takeoffs. We work from your plans and roof reports, in your software and your time zone. You review and set final pricing.";
+  copy[133] = "Tell us about your roofing workload. Request dedicated estimator profiles or project-based roof takeoffs.";
+  copy[134] = "Find my roofing support ";
+  copy[139] = "Find my roofing support ";
+}
+if (entry === "takeoff") {
+  copy[2] = "Construction takeoff services ";
+  copy[3] = "for your next bid";
+  copy[4] = ".";
+  copy[5] = "Get material quantities from your plans so your team can prepare the next bid. Project-based support in your software, without hiring a full-time estimator.";
+  copy[6] = "Project-based material takeoffs";
+  copy[7] = "Share your scope and deadline for a quote";
+  copy[86] = "Your takeoff request, in three steps.";
+  copy[89] = "Your trade, project scope and target deadline.";
+  copy[91] = "Confirm the scope and quote";
+  copy[92] = "We contact you to review your plans, software and deliverables before work starts.";
+  copy[95] = "Use the agreed takeoff deliverables to prepare your bid. You set final pricing and margins.";
+  copy[96] = "Request a takeoff quote ";
+  copy[113] = "Before you get started.";
+  copy[133] = "Tell us your trade, project scope and deadline. We’ll contact you to confirm the details and a quote.";
+  copy[134] = "Request a takeoff quote ";
+  copy[139] = "Request a takeoff quote ";
+}
+return <LandingInteractions className={styles.page} personalizeKeyword={entry === "remote"}><header className="top">
 <Link href="/" aria-label="Virtual Value Bridge home"><Image className="logo" src="/estimating/4378676b61b1.png" alt="Virtual Value Bridge" width={450} height={120} sizes="165px" preload /></Link><div className="top-contact"><a className="top-ic" href="sms:+17186506786" aria-label="Text our team at +1 (718) 650-6786"><MessageSquare aria-hidden="true" /></a><a className="top-ic" href="mailto:info@vvbridge.net" aria-label="Email our team at info@vvbridge.net"><Mail aria-hidden="true" /></a><a className="tel" href="tel:+17186506786" aria-label="Call our team at +1 (718) 650-6786">
 <Phone aria-hidden="true" /><span>
 <small>
@@ -222,7 +251,7 @@ export default function EstimatingLanding(){return <LandingInteractions classNam
 
 </div>
 <div className="hero-form">
-<EstimatorForm />
+<EstimatorForm key={entry} initialModel={entry === "takeoff" ? "Project-based takeoffs" : ""} initialTrade={entry === "roofing" ? "Roofing" : ""} />
 </div>
 
 </div>
@@ -635,7 +664,7 @@ export default function EstimatingLanding(){return <LandingInteractions classNam
 
 </ol>
 <div className="mid-cta">
-<a className="btn" href="#top">
+<a className="btn" href="#top" data-pick={entry === "takeoff" ? "Project-based takeoffs" : undefined}>
 {copy[96]}<ArrowRight className="ar" aria-hidden="true" />
 </a>
 
@@ -887,7 +916,7 @@ export default function EstimatingLanding(){return <LandingInteractions classNam
 {copy[133]}
 </p>
 <div className="final-cta">
-<a className="btn lime" href="#top">
+<a className="btn lime" href="#top" data-pick={entry === "takeoff" ? "Project-based takeoffs" : undefined}>
 {copy[134]}<ArrowRight className="ar" aria-hidden="true" />
 </a>
 <a className="btn ghost" href="tel:+17186506786">
@@ -913,7 +942,7 @@ export default function EstimatingLanding(){return <LandingInteractions classNam
 
 </footer>
 
-<a className="sticky" href="#top">
+<a className="sticky" href="#top" data-pick={entry === "takeoff" ? "Project-based takeoffs" : undefined}>
 {copy[139]}<ArrowRight className="ar" aria-hidden="true" />
 </a>
 </LandingInteractions>;}

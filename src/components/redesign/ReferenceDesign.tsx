@@ -3546,7 +3546,7 @@ export function PropertyManagementDesign() {
   "HOA & condo",
   "Commercial",
   "Mixed-use",
-  "Book a call ",
+  "Get Property Management Profiles ",
   "See what we cover",
   "Tenants & tickets",
   "Done in your software",
@@ -3694,15 +3694,16 @@ export function PropertyManagementDesign() {
   "LET’S TALK",
   "Tell us about ",
   "your portfolio.",
-  "A few details help us bring the right specialist profiles to your first call.",
+  "Request matching specialist profiles by email, or book a call to discuss your portfolio.",
   "Free replacement, no long-term contract",
   "See real work before you commit",
   "Direct line to the founders",
   "Match with a property management specialist.",
-  "Four quick questions, with property management already selected. All we ask for is your email.",
-  "Start now ",
+  "Tell us your team size and timing, then leave your work email. Property management is already selected.",
+  "Get Property Management Profiles ",
   "Compare the cost",
-  " of a dedicated specialist with a local hire"
+  " of a dedicated specialist with a local hire",
+  "Book a discovery call "
 ];
  return (
 <div className="view" id="property-management">
@@ -3748,7 +3749,7 @@ export function PropertyManagementDesign() {
 </ul>
 
 <div className="ag-cta">
-<BookingButton className="ag-btn big">{copy[9]}<ArrowRight className="ic-arrow" aria-hidden="true" /></BookingButton><a className="ag-btn-o big" href="#pm-cover">{copy[10]}</a>
+<a className="ag-btn big" href="#find-specialist" data-open-fs="" role="button" aria-haspopup="dialog" data-fs-need="Property management" data-fs-industry="Property management">{copy[9]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a><BookingButton className="ag-btn-o big">{copy[166]}</BookingButton><a className="learn" href="#pm-cover">{copy[10]}</a>
 </div>
 
 </div>
