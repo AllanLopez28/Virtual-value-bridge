@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("/services/remote-estimators");
 const service = {
-  title: "Remote Construction Estimator", name: "Example estimator profile", experience: "Construction support", image: "/estimating/681ca71001b1.jpg",
+  title: "Remote Construction Estimator", headline: ["Remote estimators &", "construction takeoffs"], name: "Example estimator profile", experience: "Construction support", image: "/estimating/681ca71001b1.jpg",
   description: "Keep estimates moving while your team focuses on active jobs. Virtual Value Bridge provides dedicated remote estimators and project-based takeoff support for U.S. contractors, working in your estimating software and business hours.",
   responsibilities: ["Material takeoffs from blueprints, aerial roof reports and field notes", "Organized line-item pricing using your pricing references and review process", "Bid preparation in your estimating software", "Vendor and material quote comparisons before you set the final price", "Plan markups, estimate documentation and proposal coordination", "CRM updates and follow-up on bid and proposal status"],
   tools: ["Xactimate", "Bluebeam Revu", "PlanSwift", "Procore", "AccuLynx", "Buildertrend", "Jobber", "Microsoft Excel"],

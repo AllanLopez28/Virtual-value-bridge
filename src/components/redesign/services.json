@@ -57,6 +57,45 @@
       "Slack",
       "Google Workspace",
       "Microsoft Office"
+    ],
+    "headline": [
+      "Bilingual customer service",
+      "outsourcing"
+    ],
+    "useCasesTitle": "Customer service outsourcing for growing teams.",
+    "overview": "Customer service outsourcing with Virtual Value Bridge gives you a dedicated bilingual specialist who answers your customers in English and Spanish during U.S. business hours. They work inside your help desk, phone system and CRM, follow your scripts and escalation rules, and keep every request moving until it is resolved.",
+    "useCases": [
+      {
+        "title": "Support queues that keep growing",
+        "description": "When calls, emails and chats outgrow your current team, a dedicated specialist keeps responses consistent without the cost and delay of a new local hire."
+      },
+      {
+        "title": "Spanish-speaking customers",
+        "description": "Serve customers in English and Spanish with one specialist, instead of routing Spanish calls to whoever happens to be available."
+      },
+      {
+        "title": "Service and appointment-based businesses",
+        "description": "Handle scheduling, order status and service requests so your field team and office staff stay focused on the work in front of them."
+      }
+    ],
+    "faqTitle": "Questions about customer service outsourcing.",
+    "faqs": [
+      {
+        "title": "Will the specialist use our help desk and phone system?",
+        "description": "Yes. Your specialist works inside the tools you already use, such as Zendesk, Freshdesk, Intercom, HubSpot or RingCentral, following your macros, tone and escalation process."
+      },
+      {
+        "title": "What hours will the specialist work?",
+        "description": "Specialists work U.S. business hours, so they are available while your customers are. Tell us your time zone and coverage needs on the call."
+      },
+      {
+        "title": "How are complex cases handled?",
+        "description": "Your specialist escalates complex cases to your team using your own process, and follows up until the customer’s issue is closed."
+      },
+      {
+        "title": "What if the specialist isn’t the right fit?",
+        "description": "We offer a free replacement, and there is no long-term contract."
+      }
     ]
   },
   "data-entry-back-office": {
@@ -88,6 +127,45 @@
       "NetSuite",
       "Salesforce",
       "Notion"
+    ],
+    "headline": [
+      "Data entry & back-office",
+      "outsourcing"
+    ],
+    "useCasesTitle": "Back-office outsourcing that keeps records accurate.",
+    "overview": "Data entry and back-office outsourcing with Virtual Value Bridge gives you a dedicated bilingual specialist who owns the recurring work that piles up: entering and cleaning records, processing orders and invoices, researching data and preparing reports. They work in your spreadsheets, CRM and internal systems, on a schedule you can plan around.",
+    "useCases": [
+      {
+        "title": "Teams buried in manual entry",
+        "description": "Move repetitive data entry, document processing and record updates off your core team, so they can focus on customers and decisions."
+      },
+      {
+        "title": "Messy or duplicated data",
+        "description": "Clean, standardize and validate records against source documents, and flag anomalies instead of entering bad data."
+      },
+      {
+        "title": "E-commerce and order operations",
+        "description": "Keep orders, product catalogs and inventory listings up to date across Shopify, NetSuite and the tools you already use."
+      }
+    ],
+    "faqTitle": "Questions about data entry and back-office outsourcing.",
+    "faqs": [
+      {
+        "title": "How do you keep data entry accurate?",
+        "description": "Your specialist validates entries against source documents with a second-pass review, and flags anything that does not match instead of guessing."
+      },
+      {
+        "title": "Can the specialist work in our internal systems?",
+        "description": "Yes. Specialists work inside your spreadsheets, CRM, databases and document tools, following your templates and naming conventions."
+      },
+      {
+        "title": "Is this ongoing work or a one-time project?",
+        "description": "Virtual Value Bridge provides dedicated specialists for ongoing work. Tell us about your workload on the call so we can discuss the right fit."
+      },
+      {
+        "title": "What if the specialist isn’t the right fit?",
+        "description": "We offer a free replacement, and there is no long-term contract."
+      }
     ]
   },
   "marketing-support": {
@@ -119,6 +197,45 @@
       "Google Analytics",
       "Google Ads",
       "Adobe Express"
+    ],
+    "headline": [
+      "Dedicated marketing",
+      "virtual assistants"
+    ],
+    "useCasesTitle": "A marketing virtual assistant who executes every week.",
+    "overview": "A marketing virtual assistant from Virtual Value Bridge is a dedicated bilingual specialist who turns your plan into published work: scheduling social posts, building email campaigns, updating your website and reporting on results. They use your brand templates and tools, and work U.S. business hours alongside your team.",
+    "useCases": [
+      {
+        "title": "Owners doing their own marketing",
+        "description": "Hand off the weekly execution, from posts and newsletters to website updates, while you keep control of strategy and approvals."
+      },
+      {
+        "title": "Small marketing teams",
+        "description": "Give your marketers more time for strategy and creative work by moving scheduling, list cleanup and reporting to a dedicated specialist."
+      },
+      {
+        "title": "Bilingual audiences",
+        "description": "Reach English- and Spanish-speaking customers with a specialist who can draft and manage content in both languages."
+      }
+    ],
+    "faqTitle": "Questions about marketing virtual assistants.",
+    "faqs": [
+      {
+        "title": "Does the specialist create our strategy?",
+        "description": "Your specialist executes and reports on your marketing plan. Strategy, budgets and final approvals stay with you and your team."
+      },
+      {
+        "title": "Which tools can they work in?",
+        "description": "Common tools include Canva, Meta Business Suite, Mailchimp, HubSpot, WordPress and Google Analytics. Tell us your stack so we can match the right profile."
+      },
+      {
+        "title": "Can they help with SEO?",
+        "description": "Yes. Specialists can support keyword research, on-page updates, blog uploads and formatting as part of your content workflow."
+      },
+      {
+        "title": "What if the specialist isn’t the right fit?",
+        "description": "We offer a free replacement, and there is no long-term contract."
+      }
     ]
   },
   "project-coordination": {
@@ -150,6 +267,45 @@
       "Zoom",
       "Google Workspace",
       "Smartsheet"
+    ],
+    "headline": [
+      "Remote project coordination",
+      "support"
+    ],
+    "useCasesTitle": "Remote project coordination that keeps work moving.",
+    "overview": "Remote project coordination support from Virtual Value Bridge gives you a dedicated bilingual coordinator who keeps boards current, follows up on deliverables, coordinates vendors and reports on progress. They work in your project management tools during U.S. business hours, so blockers surface before they become missed deadlines.",
+    "useCases": [
+      {
+        "title": "Managers stuck chasing updates",
+        "description": "Hand off status follow-ups, meeting notes and action items, so project leads spend their time on decisions instead of reminders."
+      },
+      {
+        "title": "Projects with many vendors",
+        "description": "Coordinate briefs, timelines and check-ins with contractors and suppliers, and keep everyone working from the same plan."
+      },
+      {
+        "title": "Teams without a single source of truth",
+        "description": "Keep tasks, owners, documentation and version history organized in one place, accurate at the end of each day."
+      }
+    ],
+    "faqTitle": "Questions about remote project coordination.",
+    "faqs": [
+      {
+        "title": "Which project management tools do you support?",
+        "description": "Specialists work in tools such as Asana, ClickUp, Monday.com, Trello, Jira, Notion and Smartsheet. Share your setup and we will match the profile to it."
+      },
+      {
+        "title": "Does the coordinator make project decisions?",
+        "description": "Your coordinator tracks work, follows up and flags risks. Decisions and priorities stay with you, supported by clear weekly status reports."
+      },
+      {
+        "title": "Can they coordinate with our vendors directly?",
+        "description": "Yes. Coordinators can send briefs, confirm timelines and run check-ins with your vendors and contractors, following your communication guidelines."
+      },
+      {
+        "title": "What if the specialist isn’t the right fit?",
+        "description": "We offer a free replacement, and there is no long-term contract."
+      }
     ]
   },
   "property-management": {
@@ -206,6 +362,45 @@
       "Outreach",
       "Calendly",
       "Clay"
+    ],
+    "headline": [
+      "Sales support & lead generation",
+      "assistants"
+    ],
+    "useCasesTitle": "Lead generation support for a steady pipeline.",
+    "overview": "A sales and lead generation assistant from Virtual Value Bridge is a dedicated bilingual specialist who builds prospect lists, runs outreach, qualifies leads and books discovery calls on your team’s calendar. They work in your CRM and sales tools during U.S. business hours, and report weekly on activity and pipeline.",
+    "useCases": [
+      {
+        "title": "Sales reps doing their own prospecting",
+        "description": "Free your closers from list building, research and first-touch outreach, so they spend more time in qualified conversations."
+      },
+      {
+        "title": "Inbound leads that go cold",
+        "description": "Respond to new inquiries the same business day and keep follow-ups going until each lead is booked or closed out."
+      },
+      {
+        "title": "Spanish-speaking markets",
+        "description": "Reach prospects in English and Spanish with a specialist who can research, write and follow up in both languages."
+      }
+    ],
+    "faqTitle": "Questions about sales and lead generation assistants.",
+    "faqs": [
+      {
+        "title": "Does the specialist close deals?",
+        "description": "Your specialist focuses on prospecting, outreach, qualification and booking meetings. Closing and pricing conversations stay with your sales team."
+      },
+      {
+        "title": "Which sales tools can they use?",
+        "description": "Common tools include HubSpot, Salesforce, Apollo.io, LinkedIn Sales Navigator, Instantly and Calendly. Tell us your stack on the call."
+      },
+      {
+        "title": "How do we know the outreach is working?",
+        "description": "You receive weekly reports on outreach volume, reply rates, meetings booked and pipeline, logged directly in your CRM."
+      },
+      {
+        "title": "What if the specialist isn’t the right fit?",
+        "description": "We offer a free replacement, and there is no long-term contract."
+      }
     ]
   },
   "virtual-assistant": {
@@ -231,6 +426,45 @@
       "DocuSign",
       "Slack",
       "Zoom"
+    ],
+    "headline": [
+      "Hire a bilingual",
+      "virtual assistant"
+    ],
+    "useCasesTitle": "A bilingual virtual assistant for your daily operations.",
+    "overview": "When you hire a bilingual virtual assistant through Virtual Value Bridge, you get a dedicated specialist who manages your calendar, inbox, documents and day-to-day administrative work in English and Spanish. They work U.S. business hours inside your tools, so tasks get handled while your business is open.",
+    "useCases": [
+      {
+        "title": "Busy owners and executives",
+        "description": "Hand off scheduling, inbox triage and meeting prep so you can spend your time running the business."
+      },
+      {
+        "title": "Growing small teams",
+        "description": "Add dependable administrative support for documents, data entry and file management without a new local hire."
+      },
+      {
+        "title": "English and Spanish communication",
+        "description": "Work with clients, vendors and staff in both languages through one assistant who knows your business."
+      }
+    ],
+    "faqTitle": "Questions about hiring a bilingual virtual assistant.",
+    "faqs": [
+      {
+        "title": "What is the difference between a virtual assistant and a freelancer?",
+        "description": "A Virtual Value Bridge assistant is a dedicated specialist who works your business hours as part of your team, backed by our on-site team in San Salvador, rather than an independent contractor juggling several clients."
+      },
+      {
+        "title": "Which tools will my assistant use?",
+        "description": "Assistants work in the tools you already use, such as Google Workspace, Microsoft Office, Calendly, Notion, Asana, Slack and Zoom."
+      },
+      {
+        "title": "Is the assistant fluent in English?",
+        "description": "Yes. Every specialist is bilingual in English and Spanish, and works U.S. business hours."
+      },
+      {
+        "title": "What if the specialist isn’t the right fit?",
+        "description": "We offer a free replacement, and there is no long-term contract."
+      }
     ]
   }
 }

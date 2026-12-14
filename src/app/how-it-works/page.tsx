@@ -6,5 +6,5 @@ import ReferenceSurface from "@/components/redesign/ReferenceSurface";
 
 
 export default function Page() {
-  return <><PageStructuredData path="/how-it-works" />{<main className="standalone-process"><h1 className="sr-only">How it works</h1><ReferenceSurface><ProcessDesign /></ReferenceSurface></main>}</>;
+  return <><PageStructuredData path="/how-it-works" />{<main className="standalone-process"><h1 className="sr-only">How nearshore staffing works</h1><ReferenceSurface><ProcessDesign /></ReferenceSurface></main>}</>;
 }
