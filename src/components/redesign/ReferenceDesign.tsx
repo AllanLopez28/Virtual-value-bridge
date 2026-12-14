@@ -1,4 +1,5 @@
 import BookingButton from "@/components/redesign/BookingButton";
+import SpecialistFinder from "@/components/redesign/SpecialistFinder";
 // Layout and content adapted from the supplied VVB_Website_v3.html.
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
@@ -3708,72 +3709,27 @@ export function PropertyManagementDesign() {
  return (
 <div className="view" id="property-management">
 
-<section className="c-hero">
-
-<div className="c-hero-copy">
-
-<p className="eyebrow">
-{copy[0]}
-</p>
-
-<h1>
-{copy[1]}<em>{copy[2]}</em>
-</h1>
-
-<p className="c-lede">
-{copy[3]}
-</p>
-
+<section className="c-hero pm-hero">
+<div className="c-hero-copy pm-hero-intro">
+<p className="eyebrow">{copy[0]}</p>
+<h1>{copy[1]}<em>{copy[2]}</em></h1>
+<p className="c-lede">{copy[3]}</p>
+</div>
+<div className="pm-hero-stage">
+<SpecialistFinder inline preset={{ need: "Property management", industry: "Property management" }} />
+</div>
+<div className="pm-hero-details">
 <ul className="c-trades" aria-label="Property types we support">
-
-<li>
-<House strokeWidth="1.8" aria-hidden="true" /><span>{copy[4]}</span>
-</li>
-
-<li>
-<Building2 strokeWidth="1.8" aria-hidden="true" /><span>{copy[5]}</span>
-</li>
-
-<li>
-<Users strokeWidth="1.8" aria-hidden="true" /><span>{copy[6]}</span>
-</li>
-
-<li>
-<Store strokeWidth="1.8" aria-hidden="true" /><span>{copy[7]}</span>
-</li>
-
-<li>
-<KeyRound strokeWidth="1.8" aria-hidden="true" /><span>{copy[8]}</span>
-</li>
-
+<li><House strokeWidth="1.8" aria-hidden="true" /><span>{copy[4]}</span></li>
+<li><Building2 strokeWidth="1.8" aria-hidden="true" /><span>{copy[5]}</span></li>
+<li><Users strokeWidth="1.8" aria-hidden="true" /><span>{copy[6]}</span></li>
+<li><Store strokeWidth="1.8" aria-hidden="true" /><span>{copy[7]}</span></li>
+<li><KeyRound strokeWidth="1.8" aria-hidden="true" /><span>{copy[8]}</span></li>
 </ul>
-
 <div className="ag-cta">
-<a className="ag-btn big" href="#find-specialist" data-open-fs="" role="button" aria-haspopup="dialog" data-fs-need="Property management" data-fs-industry="Property management">{copy[9]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a><BookingButton className="ag-btn-o big">{copy[166]}</BookingButton><a className="learn" href="#pm-cover">{copy[10]}</a>
+<a className="ag-btn big" href="#property-inquiry" data-property-request="" data-fs-need="Property management" data-fs-industry="Property management">{copy[9]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a><BookingButton className="ag-btn-o big">{copy[166]}</BookingButton><a className="learn" href="#pm-cover">{copy[10]}</a>
 </div>
-
 </div>
-
-<div className="c-visual">
-<span className="c-shape" aria-hidden="true"></span><Image src="/redesign/property.png" alt="Property management specialist" width={1199} height={1312} sizes="(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 600px" preload />
-<div className="c-float f1">
-<span><Inbox strokeWidth="1.8" aria-hidden="true" /></span>
-<div>
-<b>{copy[11]}</b><small>{copy[12]}</small>
-</div>
-
-</div>
-
-<div className="c-float f2">
-<span><Globe strokeWidth="1.8" aria-hidden="true" /></span>
-<div>
-<b>{copy[13]}</b><small>{copy[14]}</small>
-</div>
-
-</div>
-
-</div>
-
 </section>
 
 <section className="c-tools" aria-label="Software our specialists use">
@@ -3859,7 +3815,7 @@ export function PropertyManagementDesign() {
 <p className="cl-what">
 {copy[39]}
 </p>
-<a className="ag-btn" href="#find-specialist" data-open-fs="" role="button" aria-haspopup="dialog" data-fs-need="Property management" data-fs-industry="Property management">{copy[40]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a>
+<a className="ag-btn" href="#property-inquiry" data-property-request="" data-fs-need="Property management" data-fs-industry="Property management">{copy[40]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a>
 </div>
 
 <div className="cl-cards">
@@ -3955,7 +3911,7 @@ export function PropertyManagementDesign() {
 <p className="cl-what">
 {copy[56]}
 </p>
-<a className="ag-btn" href="#find-specialist" data-open-fs="" role="button" aria-haspopup="dialog" data-fs-need="Property management" data-fs-industry="Property management">{copy[57]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a>
+<a className="ag-btn" href="#property-inquiry" data-property-request="" data-fs-need="Property management" data-fs-industry="Property management">{copy[57]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a>
 </div>
 
 <div className="cl-cards">
@@ -4051,7 +4007,7 @@ export function PropertyManagementDesign() {
 <p className="cl-what">
 {copy[73]}
 </p>
-<a className="ag-btn" href="#find-specialist" data-open-fs="" role="button" aria-haspopup="dialog" data-fs-need="Bookkeeping & billing" data-fs-industry="Property management">{copy[74]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a>
+<a className="ag-btn" href="#property-inquiry" data-property-request="" data-fs-need="Bookkeeping & billing" data-fs-industry="Property management">{copy[74]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a>
 </div>
 
 <div className="cl-cards">
@@ -4147,7 +4103,7 @@ export function PropertyManagementDesign() {
 <p className="cl-what">
 {copy[90]}
 </p>
-<a className="ag-btn" href="#find-specialist" data-open-fs="" role="button" aria-haspopup="dialog" data-fs-need="Admin & scheduling" data-fs-industry="Property management">{copy[91]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a>
+<a className="ag-btn" href="#property-inquiry" data-property-request="" data-fs-need="Admin & scheduling" data-fs-industry="Property management">{copy[91]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a>
 </div>
 
 <div className="cl-cards">
@@ -4551,7 +4507,7 @@ export function PropertyManagementDesign() {
 <p>
 {copy[162]}
 </p>
-<a className="ag-btn big" href="#find-specialist" data-open-fs="" role="button" aria-haspopup="dialog" data-fs-need="Property management" data-fs-industry="Property management">{copy[163]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a><Link className="cta-cost" href="/calculator"><Calculator strokeWidth="1.8" aria-hidden="true" /><span><b>{copy[164]}</b>{copy[165]}</span></Link>
+<a className="ag-btn big" href="#property-inquiry" data-property-request="" data-fs-need="Property management" data-fs-industry="Property management">{copy[163]}<ArrowRight className="ic-arrow" aria-hidden="true" /></a><Link className="cta-cost" href="/calculator"><Calculator strokeWidth="1.8" aria-hidden="true" /><span><b>{copy[164]}</b>{copy[165]}</span></Link>
 </div>
 
 </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, CalendarDays, ChartNoAxesCombined, Check, CircleHelp, Clock, House, Megaphone, MessageSquare, Ruler, Search, ShoppingBag, UserRound, Users, X, Zap, BriefcaseBusiness, ReceiptText, type LucideIcon } from "lucide-react";
 import { sendGTMEvent } from "@next/third-parties/google";
@@ -25,16 +25,21 @@ const lastStep = ["Where should we send your matches?", "We’ll email profiles 
 
 const fieldLabels = ["Support needed", "Industry", "Team size", "When to start"];
 const compactCopy = ["Get matching specialist profiles", "Work email", "Choose an option", "Find my specialist", "Sending…"];
+const inlineCopy = ["Get property management profiles", "Get my specialist profiles"];
+const closeInline = () => {};
 
-export default function SpecialistFinder({ preset, onClose }: { preset: FinderPreset; onClose: () => void }) {
+export default function SpecialistFinder({ preset, onClose = closeInline, inline = false }: { preset: FinderPreset; onClose?: () => void; inline?: boolean }) {
   const { openCalendly } = useCalendly();
   const [answers, setAnswers] = useState<(string | undefined)[]>([preset.need, preset.industry]);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "success">("idle");
   const modal = useRef<HTMLDivElement>(null);
+  const container = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLElement>(null);
   const submitting = useRef(false);
+  const formId = useId();
   useEffect(() => {
+    if (inline) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     document.body.classList.add("fs-open");
@@ -48,8 +53,31 @@ export default function SpecialistFinder({ preset, onClose }: { preset: FinderPr
     };
     document.addEventListener("keydown", handleKey);
     return () => { document.body.style.overflow = previous; document.body.classList.remove("fs-open"); document.removeEventListener("keydown", handleKey); };
-  }, [onClose]);
-  useEffect(() => { content.current?.focus(); }, [status]);
+  }, [onClose, inline]);
+  useEffect(() => { if (!inline || status === "success") content.current?.focus({ preventScroll: true }); }, [status, inline]);
+  useEffect(() => {
+    if (!inline) return;
+    const request = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[data-property-request]');
+      if (!link) return;
+      event.preventDefault();
+      if (!submitting.current && status !== "success") {
+        const need = link.dataset.fsNeed || "Property management";
+        const industry = link.dataset.fsIndustry || "Property management";
+        setAnswers(previous => {
+          const next = [...previous];
+          if (questions[0].options.some(option => option.label === need)) next[0] = need;
+          if (questions[1].options.some(option => option.label === industry)) next[1] = industry;
+          return next;
+        });
+      }
+      container.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+      content.current?.focus({ preventScroll: true });
+    };
+    document.addEventListener("click", request);
+    return () => document.removeEventListener("click", request);
+  }, [inline, status]);
   function choose(index: number, label: string) {
     setAnswers(previous => { const next = [...previous]; next[index] = label; return next; });
   }
@@ -72,23 +100,23 @@ export default function SpecialistFinder({ preset, onClose }: { preset: FinderPr
     } catch { setStatus("error"); } finally { submitting.current = false; }
   }
   const filter = questions[0].options.find(option => option.label === answers[0])?.filter || "all";
-  return <div className="fs fs-compact" id="fs">
-    <div className="fs-backdrop" onClick={onClose} />
-    <div className="fs-box" ref={modal} role="dialog" aria-modal="true" aria-labelledby="fs-title">
-      <div className="fs-top"><p className="fs-title" id="fs-title">Find your specialist</p><button className="fs-x" type="button" aria-label="Close" onClick={onClose}><X size={20} /></button></div>
-      <div className="fs-body"><section className={status === "success" ? "fs-step fs-done" : "fs-step"} tabIndex={-1} ref={content}>
+  return <div className={inline ? "pm-inquiry" : "fs fs-compact"} id={inline ? "property-inquiry" : "fs"} ref={container}>
+    {!inline && <div className="fs-backdrop" onClick={onClose} />}
+    <div className={inline ? "pm-inquiry-inner" : "fs-box"} ref={modal} role={inline ? undefined : "dialog"} aria-modal={inline ? undefined : true} aria-labelledby={inline ? undefined : "fs-title"}>
+      {!inline && <div className="fs-top"><p className="fs-title" id="fs-title">Find your specialist</p><button className="fs-x" type="button" aria-label="Close" onClick={onClose}><X size={20} /></button></div>}
+      <div className={inline ? "pm-inquiry-body" : "fs-body"}><section className={status === "success" ? "fs-step fs-done" : "fs-step"} tabIndex={-1} ref={content}>
         {status === "success" ? <>
           <span className="fs-done-ic"><Check /></span><h3>You’re all set.</h3><p className="fs-help">We’ve received your answers. Our team will reply with matching profiles.</p>
-          <div className="fs-done-cta"><Link className="fs-browse" href={`/our-agents?specialty=${filter}#directory`} onClick={onClose}>Browse similar agents</Link><button className="fs-cal" onClick={() => { onClose(); openCalendly(); }}>Book a call</button><button className="fs-close-btn" onClick={onClose}>Close</button></div>
+          <div className="fs-done-cta"><Link className="fs-browse" href={`/our-agents?specialty=${filter}#directory`} onClick={onClose}>Browse similar agents</Link><button className="fs-cal" onClick={() => { onClose(); openCalendly(); }}>Book a call</button>{!inline && <button className="fs-close-btn" onClick={onClose}>Close</button>}</div>
         </> : <>
-          <h3>{compactCopy[0]}</h3><p className="fs-help">{lastStep[1]}</p>
-          <form className="fs-compact-form" onSubmit={submit} aria-busy={status === "sending"}>
+          <h3 id={`${formId}-title`}>{inline ? inlineCopy[0] : compactCopy[0]}</h3><p className="fs-help">{lastStep[1]}</p>
+          <form className="fs-compact-form" onSubmit={submit} aria-busy={status === "sending"} aria-labelledby={`${formId}-title`}>
             <fieldset className="fs-fields" disabled={status === "sending"} aria-label="Your support needs">
-              {questions.map((question, index) => <label key={question.title}><span id={`fs-label-${index}`}>{fieldLabels[index]}</span><select aria-labelledby={`fs-label-${index}`} name={["need", "industry", "teamSize", "timing"][index]} required value={answers[index] || ""} onChange={event => choose(index, event.target.value)}><option value="" disabled>{compactCopy[2]}</option>{question.options.map(option => <option key={option.label}>{option.label}</option>)}</select></label>)}
-              <label className="fs-full"><span>{compactCopy[1]}</span><input id="fs-email-in" name="email" type="email" autoComplete="email" placeholder="you@company.com" required value={email} onChange={event => setEmail(event.target.value)} /></label>
+              {questions.map((question, index) => <label key={question.title} className={inline && index < 2 ? "fs-full" : undefined}><span id={`${formId}-label-${index}`}>{fieldLabels[index]}</span><select aria-labelledby={`${formId}-label-${index}`} name={["need", "industry", "teamSize", "timing"][index]} required value={answers[index] || ""} onChange={event => choose(index, event.target.value)}><option value="" disabled>{compactCopy[2]}</option>{question.options.map(option => <option key={option.label}>{option.label}</option>)}</select></label>)}
+              <label className="fs-full"><span>{compactCopy[1]}</span><input id={`${formId}-email`} name="email" type="email" autoComplete="email" placeholder="you@company.com" required value={email} onChange={event => setEmail(event.target.value)} /></label>
             </fieldset>
             {status === "error" && <p className="fs-err" role="alert">Couldn’t send your request. Please try again or email info@vvbridge.net.</p>}
-            <button className="fs-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? compactCopy[4] : compactCopy[3]}<ArrowRight /></button>
+            <button className="fs-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? compactCopy[4] : inline ? inlineCopy[1] : compactCopy[3]}<ArrowRight /></button>
           </form>
           <p className="fs-note">{lastStep[2]} <Link href="/privacy" onClick={onClose}>Privacy policy</Link></p>
         </>}
